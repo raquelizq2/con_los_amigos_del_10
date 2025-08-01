@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Completa la decena</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background-color: #f0f8ff;
+    }
+    h1 {
+      color: #2a4d69;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    #pregunta {
+      font-size: 30px;
+      margin: 20px 0;
+      color: #1b263b;
+    }
+    #resultados {
+      margin-top: 30px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Completa la decena</h1>
+  <p>Elige el tipo de número con el que quieres practicar:</p>
+  <button onclick="iniciarJuego('dos')">Dos cifras</button>
+  <button onclick="iniciarJuego('tres')">Tres cifras</button>
+
+  <div id="pregunta"></div>
+  <div id="resultados"></div>
+
+  <script>
+    let tipo = '';
+    let ronda = 0;
+    let preguntas = [];
+    let respuestasCorrectas = [];
+
+    function generarNumero(tipo) {
+      if (tipo === 'dos') {
+        return Math.floor(Math.random() * 90) + 10; // 10 a 99
+      } else {
+        return Math.floor(Math.random() * 900) + 100; // 100 a 999
+      }
+    }
+
+    function obtenerComplementoADecena(num) {
+      return Math.ceil(num / 10) * 10 - num;
+    }
+
+    function iniciarJuego(tipoSeleccionado) {
+      tipo = tipoSeleccionado;
+      ronda = 0;
+      preguntas = [];
+      respuestasCorrectas = [];
+      document.getElementById('resultados').innerHTML = '';
+      document.getElementById('pregunta').innerText = '¡Prepárate!';
+      setTimeout(mostrarSiguientePregunta, 2000);
+    }
+
+    function mostrarSiguientePregunta() {
+      if (ronda >= 10) {
+        mostrarResultados();
+        return;
+      }
+
+      const numero = generarNumero(tipo);
+      const complemento = obtenerComplementoADecena(numero);
+
+      preguntas.push(numero);
+      respuestasCorrectas.push(complemento);
+
+      document.getElementById('pregunta').innerText = 
+        `¿Qué número falta para llegar a la decena siguiente desde ${numero}?`;
+
+      ronda++;
+      setTimeout(mostrarSiguientePregunta, 2000);
+    }
+
+    function mostrarResultados() {
+      let salida = '<h2>Resultados</h2>';
+      for (let i = 0; i < preguntas.length; i++) {
+        salida += `<p>${preguntas[i]} + <strong>${respuestasCorrectas[i]}</strong> = ${Math.ceil(preguntas[i]/10)*10}</p>`;
+      }
+      document.getElementById('pregunta').innerText = '¡Ronda completada!';
+      document.getElementById('resultados').innerHTML = salida;
+    }
+  </script>
+</body>
+</html>
